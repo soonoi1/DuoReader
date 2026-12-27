@@ -1,0 +1,1 @@
+# Run ./scripts/download_tts_models.sh to populate kokoro-v1_1-zh/ and piper-chaowen/ ONNX models before building.

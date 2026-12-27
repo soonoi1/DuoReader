@@ -1,0 +1,40 @@
+# macOS & Xcode
+.DS_Store
+*.swp
+*~
+DuoReader.xcodeproj/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.p12
+*.mobileprovision
+xcuserdata/
+
+# Large Open-Source ONNX TTS Models (>100MB, downloaded via ./scripts/download_tts_models.sh)
+DuoReader/Resources/TTSModels/*
+!DuoReader/Resources/TTSModels/.gitkeep
+
+# Windows Breeze Relay runtime data, binaries & local secrets
+WindowsBreezeRelay/__pycache__/
+**/__pycache__/
+*.pyc
+WindowsBreezeRelay/relay_data/
+WindowsBreezeRelay/beacon_config.json
+WindowsBreezeRelay/cloud_tunnel_config.json
+WindowsBreezeRelay/*_ed25519*
+WindowsBreezeRelay/cloudflared.exe
+WindowsBreezeRelay/*.log
+WindowsBreezeRelay/run_relay_bg.bat
+
+.env
+.env.*
+*.pem
+*.key
+*.xcconfig
+*.p8
+*.sqlite*
+*.wav
+*.m4a

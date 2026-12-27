@@ -1,0 +1,73 @@
+name: DuoReader
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.2"
+  developmentLanguage: zh-Hans
+  defaultConfig: Release
+
+packages:
+  sherpa-onnx:
+    url: https://github.com/k2-fsa/sherpa-onnx
+    exactVersion: 2.0.3
+
+settings:
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.8"
+    CURRENT_PROJECT_VERSION: "9"
+    GENERATE_INFOPLIST_FILE: NO
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ALWAYS_SEARCH_USER_PATHS: NO
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+
+targets:
+  DuoReader:
+    type: application
+    platform: iOS
+    sources:
+      - path: DuoReader
+        excludes:
+          - "**/.DS_Store"
+          - "App/Info.plist"
+          - "Resources/TTSModels"
+          - "Resources/TTSModels/**"
+      - path: DuoReader/Resources/TTSModels
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: sherpa-onnx
+        product: sherpa-onnx
+    postBuildScripts:
+      - name: Sync Embedded Framework MinimumOSVersion
+        basedOnDependencyAnalysis: false
+        script: |
+          ORT_PLIST="${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}/onnxruntime.framework/Info.plist"
+          if [ -f "$ORT_PLIST" ]; then
+            /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion ${IPHONEOS_DEPLOYMENT_TARGET}" "$ORT_PLIST" || true
+          fi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.duoreader
+        PRODUCT_NAME: DuoReader
+        INFOPLIST_FILE: DuoReader/App/Info.plist
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+schemes:
+  DuoReader:
+    build:
+      targets:
+        DuoReader: all
+    run:
+      config: Debug
+    archive:
+      config: Release
